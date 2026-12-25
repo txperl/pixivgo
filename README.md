@@ -146,7 +146,7 @@ if errors.As(err, &pe) {
 | Illust   | `IllustDetail`, `IllustRanking`, `IllustRecommended`, ... |
 | User     | `UserDetail`, `UserIllusts`, `UserFollowAdd`, ...         |
 | Novel    | `NovelDetail`, `NovelSeries`, `WebviewNovel`, ...         |
-| Search   | `SearchIllust`, `SearchNovel`, `SearchUser`               |
+| Search   | `SearchIllust`, `SearchPopularPreviewIllust`, `SearchNovel`, `SearchUser` |
 | Bookmark | `UserBookmarksIllust`, `IllustBookmarkAdd`, ...           |
 | Misc     | `TrendingTagsIllust`, `ShowcaseArticle`, `UgoiraMetadata` |
 

@@ -58,6 +58,52 @@ func (c *Client) SearchIllust(ctx context.Context, params SearchIllustParams) (*
 	return parseResponse[SearchIllustrations](resp)
 }
 
+// SearchPopularPreviewIllustParams are the parameters for SearchPopularPreviewIllust.
+type SearchPopularPreviewIllustParams struct {
+	Word         string       // required
+	SearchTarget SearchTarget // default: PartialMatchForTags
+	Duration     *Duration
+	StartDate    *string // "YYYY-MM-DD"
+	EndDate      *string // "YYYY-MM-DD"
+	Filter       Filter
+	SearchAIType *int // 0 or 1
+	NoAuth       bool
+}
+
+// SearchPopularPreviewIllust returns the short list of popular works Pixiv
+// previews for a keyword. Unlike SearchIllust with SortPopularDesc, it does not
+// need a Premium account.
+func (c *Client) SearchPopularPreviewIllust(ctx context.Context, params SearchPopularPreviewIllustParams) (*SearchIllustrations, error) {
+	searchTarget := string(params.SearchTarget)
+	if searchTarget == "" {
+		searchTarget = string(PartialMatchForTags)
+	}
+	v := url.Values{
+		"word":                           {params.Word},
+		"search_target":                  {searchTarget},
+		"include_translated_tag_results": {"true"},
+		"merge_plain_keyword_results":    {"true"},
+		"filter":                         {defaultFilter(params.Filter)},
+	}
+	if params.StartDate != nil {
+		v.Set("start_date", *params.StartDate)
+	}
+	if params.EndDate != nil {
+		v.Set("end_date", *params.EndDate)
+	}
+	if params.Duration != nil {
+		v.Set("duration", string(*params.Duration))
+	}
+	if params.SearchAIType != nil {
+		v.Set("search_ai_type", strconv.Itoa(*params.SearchAIType))
+	}
+	resp, err := c.doGet(ctx, "/v1/search/popular-preview/illust", v, params.NoAuth)
+	if err != nil {
+		return nil, err
+	}
+	return parseResponse[SearchIllustrations](resp)
+}
+
 // SearchNovelParams are the parameters for SearchNovel.
 type SearchNovelParams struct {
 	Word                          string

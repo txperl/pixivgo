@@ -146,7 +146,7 @@ if errors.As(err, &pe) {
 | 插画 | `IllustDetail`, `IllustRanking`, `IllustRecommended`, ... |
 | 用户 | `UserDetail`, `UserIllusts`, `UserFollowAdd`, ...         |
 | 小说 | `NovelDetail`, `NovelSeries`, `WebviewNovel`, ...         |
-| 搜索 | `SearchIllust`, `SearchNovel`, `SearchUser`               |
+| 搜索 | `SearchIllust`, `SearchPopularPreviewIllust`, `SearchNovel`, `SearchUser` |
 | 收藏 | `UserBookmarksIllust`, `IllustBookmarkAdd`, ...           |
 | 其他 | `TrendingTagsIllust`, `ShowcaseArticle`, `UgoiraMetadata` |
 
