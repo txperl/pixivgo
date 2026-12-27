@@ -22,30 +22,6 @@ func (c *Client) IllustDetail(ctx context.Context, params IllustDetailParams) (*
 	return parseResponse[IllustDetailResponse](resp)
 }
 
-// IllustCommentsParams are the parameters for IllustComments.
-type IllustCommentsParams struct {
-	IllustID             int
-	Offset               *int
-	IncludeTotalComments *bool
-	NoAuth               bool
-}
-
-// IllustComments returns comments on an illustration.
-func (c *Client) IllustComments(ctx context.Context, params IllustCommentsParams) (*IllustCommentsResponse, error) {
-	v := url.Values{"illust_id": {strconv.Itoa(params.IllustID)}}
-	if params.Offset != nil {
-		v.Set("offset", strconv.Itoa(*params.Offset))
-	}
-	if params.IncludeTotalComments != nil {
-		v.Set("include_total_comments", formatBool(*params.IncludeTotalComments))
-	}
-	resp, err := c.doGet(ctx, "/v1/illust/comments", v, params.NoAuth)
-	if err != nil {
-		return nil, err
-	}
-	return parseResponse[IllustCommentsResponse](resp)
-}
-
 // IllustRelatedParams are the parameters for IllustRelated.
 type IllustRelatedParams struct {
 	IllustID      int

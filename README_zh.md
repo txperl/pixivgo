@@ -169,6 +169,12 @@ if errors.As(err, &pe) {
 
 `IllustBookmarkAddParams.Tags` 区分省略与替换：`nil` 不发送上游标签字段，非 nil 空切片发送显式空字段以清空标签，非空切片发送完整标签集合。App-API 使用空格分隔标签；调用方不能静默拆分含空白的单个标签。
 
+## 作品评论
+
+用 `IllustComments` 读取主评论，按需传入 `IncludeTotalComments: pixivgo.Bool(true)` 获取总数。有 `HasReplies` 时用 `IllustCommentReplies` 展开回复，各自按 `NextURL` 翻页。作者、贴图、总数和权限均可能缺失。展示缓存前检查 `CommentAccessControl.Closed()`。
+
+用 `CommentStamps` 获取可用贴图。向 `IllustCommentAdd` 传文字或贴图 ID，可选传入父评论 ID，成功后返回新评论 ID。`IllustCommentDelete` 按评论 ID 删除。写入不跟随重定向，结果不明确时先重新读取列表核对。
+
 ## License
 
 Feel free to use, reuse and abuse the code in this project.

@@ -274,11 +274,13 @@ type IllustrationInfo struct {
 
 // Comment represents a comment on an illustration or novel.
 type Comment struct {
-	ID            FlexInt      `json:"id"`
-	Comment       string       `json:"comment"`
-	Date          string       `json:"date"`
-	User          *CommentUser `json:"user"`
-	ParentComment *Comment     `json:"parent_comment,omitempty"`
+	HasReplies    bool          `json:"has_replies,omitempty"`
+	Stamp         *CommentStamp `json:"stamp,omitempty"`
+	ID            FlexInt       `json:"id"`
+	Comment       string        `json:"comment"`
+	Date          string        `json:"date"`
+	User          *CommentUser  `json:"user"`
+	ParentComment *Comment      `json:"parent_comment,omitempty"`
 }
 
 // NovelInfo contains complete novel details.
@@ -444,12 +446,23 @@ type IllustDetailResponse struct {
 	Illust IllustrationInfo `json:"illust"`
 }
 
-// IllustCommentsResponse is the response from illust_comments.
+// CommentStamp contains a Pixiv stamp and its CDN image.
+type CommentStamp struct {
+	StampID  FlexInt `json:"stamp_id"`
+	StampURL string  `json:"stamp_url"`
+}
+
+type CommentStampsResponse struct {
+	Stamps []CommentStamp `json:"stamps"`
+}
+
+// IllustCommentsResponse is a page of top-level comments or replies.
+// Replies may omit both the comment count and the artwork's access policy.
 type IllustCommentsResponse struct {
-	TotalComments        int       `json:"total_comments"`
-	Comments             []Comment `json:"comments"`
-	NextURL              *string   `json:"next_url"`
-	CommentAccessControl int       `json:"comment_access_control"`
+	TotalComments        *int                  `json:"total_comments,omitempty"`
+	Comments             []Comment             `json:"comments"`
+	NextURL              *string               `json:"next_url"`
+	CommentAccessControl *CommentAccessControl `json:"comment_access_control,omitempty"`
 }
 
 // IllustListResponse is a generic response containing a list of illustrations.

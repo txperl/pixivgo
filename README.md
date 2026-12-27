@@ -169,6 +169,12 @@ This project is a Golang rewrite of [pixivpy](https://github.com/upbit/pixivpy/t
 
 `IllustBookmarkAddParams.Tags` distinguishes omission from replacement: `nil` omits the upstream tag field, a non-nil empty slice sends an explicit empty field to clear tags, and a non-empty slice sends the complete tag set. The App-API uses a space-separated tag field; callers must not silently split a tag containing whitespace.
 
+## Artwork comments
+
+`IllustComments` reads top-level comments. Request totals with `IncludeTotalComments: pixivgo.Bool(true)`. Expand `HasReplies` with `IllustCommentReplies` and paginate each list by its own `NextURL`. Authors, stamps, totals and access control can be absent. Check `CommentAccessControl.Closed()` before displaying cached content.
+
+`CommentStamps` lists available stamps. Pass text or a stamp ID to `IllustCommentAdd`, optionally with a parent comment ID. It returns the assigned comment ID. `IllustCommentDelete` takes a comment ID. Neither write follows redirects. Reconcile uncertain outcomes by reading the list before attempting another write.
+
 ## License
 
 Feel free to use, reuse and abuse the code in this project.
